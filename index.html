@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adyen N.V. — Independent Equity Research | Arnav Bagchi Chowdhury</title>
+<style>
+  :root{
+    --navy:#0A1628;
+    --navy-2:#101E36;
+    --charcoal:#1B2333;
+    --silver:#B9C2CF;
+    --silver-dim:#7C8798;
+    --gold:#C9A24B;
+    --gold-dim:#8A7130;
+    --white:#F4F6F8;
+    --red:#B4483B;
+    --green:#5E8C6A;
+    --rule: rgba(201,162,75,0.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--navy);color:var(--white);}
+  body{
+    font-family:Calibri, "Century Schoolbook", Cambria, serif;
+    font-size:15px;
+    line-height:1.5;
+  }
+  h1,h2,h3,.serif{font-family:Georgia, Cambria, "Century Schoolbook", serif;}
+  .deck{max-width:1180px;margin:0 auto;}
+  .slide{
+    min-height:100vh;
+    padding:64px 72px 56px 72px;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(201,162,75,0.06), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:2.5px;
+    font-size:11.5px;
+    color:var(--gold);
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+  .headline{
+    font-size:30px;
+    font-weight:normal;
+    color:var(--white);
+    max-width:850px;
+    margin-bottom:6px;
+  }
+  .subhead{
+    font-size:15px;
+    color:var(--silver);
+    max-width:800px;
+    margin-bottom:34px;
+  }
+  .footer{
+    position:absolute;
+    bottom:24px; left:72px; right:72px;
+    display:flex;
+    justify-content:space-between;
+    font-size:10.5px;
+    color:var(--silver-dim);
+    letter-spacing:0.4px;
+    border-top:1px solid var(--rule);
+    padding-top:10px;
+  }
+  .pagenum{color:var(--gold);}
+
+  /* Cover */
+  .cover{display:flex;flex-direction:column;justify-content:center;min-height:100vh;}
+  .cover .eyebrow{font-size:12.5px;}
+  .cover h1{
+    font-size:56px; font-weight:normal; margin:14px 0 18px 0;
+  }
+  .cover .thesis-line{
+    font-size:19px; color:var(--silver); max-width:760px; margin-bottom:30px; font-style:italic;
+  }
+  .ticker-row{color:var(--gold); font-size:13px; letter-spacing:1px; margin-bottom:40px;}
+  .ticker-row span.sep{color:var(--silver-dim); margin:0 10px;}
+  .stat-tiles{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--rule); margin-top:10px; border:1px solid var(--rule);}
+  .tile{background:var(--charcoal); padding:22px 18px;}
+  .tile .num{font-size:26px; color:var(--gold); font-family:Georgia,serif;}
+  .tile .lbl{font-size:11px; color:var(--silver); margin-top:6px; text-transform:uppercase; letter-spacing:0.5px;}
+  .cover-foot{margin-top:48px; font-size:12px; color:var(--silver-dim); display:flex; justify-content:space-between; border-top:1px solid var(--rule); padding-top:16px;}
+  .cover-foot .auth{color:var(--gold);}
+
+  /* Generic content blocks */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:34px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .card{background:var(--charcoal); border:1px solid var(--rule); padding:20px 22px;}
+  .card h3{font-size:15px; color:var(--gold); font-weight:normal; margin-bottom:8px;}
+  .card p{color:var(--silver); font-size:13.5px;}
+  .kicker{font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;}
+  .num-big{font-size:34px; font-family:Georgia,serif; color:var(--gold);}
+  .lbl-small{font-size:11.5px; color:var(--silver-dim); text-transform:uppercase; letter-spacing:0.5px;}
+
+  .gate-row{display:flex; align-items:flex-start; gap:16px; padding:14px 0; border-bottom:1px solid var(--rule);}
+  .gate-row:last-child{border-bottom:none;}
+  .gate-mark{color:var(--green); font-size:16px; font-weight:bold; width:26px; flex-shrink:0;}
+  .gate-mark.warn{color:var(--gold);}
+  .gate-title{color:var(--white); font-size:14.5px; font-weight:bold; margin-bottom:2px;}
+  .gate-desc{color:var(--silver); font-size:13.5px;}
+
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th{text-align:left; color:var(--gold); font-weight:normal; text-transform:uppercase; letter-spacing:0.5px; font-size:11px; padding:8px 12px; border-bottom:1px solid var(--rule);}
+  td{padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.06); color:var(--silver);}
+  tr td:first-child{color:var(--white);}
+
+  .chain{display:flex; align-items:stretch; gap:0; margin:22px 0 26px 0;}
+  .chain .node{flex:1; background:var(--charcoal); border:1px solid var(--rule); padding:16px 14px; text-align:center; position:relative;}
+  .chain .node.hi{background:linear-gradient(180deg, rgba(201,162,75,0.18), rgba(201,162,75,0.05)); border-color:var(--gold);}
+  .chain .node h4{font-size:13.5px; color:var(--white); margin-bottom:6px;}
+  .chain .node p{font-size:11.5px; color:var(--silver-dim);}
+  .chain .arrow{width:24px; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:16px;}
+
+  .bull-bear{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--rule);}
+  .bull-bear .col{padding:22px 24px;}
+  .bull-bear .bear{background:rgba(180,72,59,0.08); border-right:1px solid var(--rule);}
+  .bull-bear .bull{background:rgba(94,140,106,0.08);}
+  .bull-bear h3{font-size:14px; text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;}
+  .bull-bear .bear h3{color:var(--red);}
+  .bull-bear .bull h3{color:var(--green);}
+  .bull-bear li{color:var(--silver); font-size:13px; margin-bottom:11px; list-style:none; padding-left:16px; position:relative;}
+  .bull-bear li:before{content:"—"; position:absolute; left:0; color:var(--silver-dim);}
+
+  .scenario{border:1px solid var(--rule);}
+  .scen-row{display:grid; grid-template-columns:110px 1fr 1fr 1fr 1fr; border-bottom:1px solid var(--rule);}
+  .scen-row:last-child{border-bottom:none;}
+  .scen-row.head{background:var(--charcoal);}
+  .scen-row.head div{color:var(--gold); font-size:10.5px; text-transform:uppercase; letter-spacing:0.5px;}
+  .scen-cell{padding:16px 16px;}
+  .scen-label{display:flex; flex-direction:column; justify-content:center; background:var(--charcoal);}
+  .scen-label .pct{font-size:22px; font-family:Georgia,serif; color:var(--gold);}
+  .scen-label .name{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--silver);}
+  .scen-row.bear .scen-label .pct{color:var(--red);}
+  .scen-row.bull .scen-label .pct{color:var(--green);}
+  .scen-cell .v1{color:var(--white); font-size:14px; margin-bottom:2px;}
+  .scen-cell .v2{color:var(--silver-dim); font-size:11.5px;}
+
+  .barchart{display:flex; align-items:flex-end; gap:14px; height:180px; margin:24px 0 10px 0; padding:0 4px;}
+  .barchart .bar-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .barchart .bar{width:100%; background:linear-gradient(180deg, var(--gold), var(--gold-dim)); position:relative;}
+  .barchart .bar-lbl{margin-top:8px; font-size:11px; color:var(--silver-dim); text-align:center;}
+  .barchart .bar-val{position:absolute; top:-20px; left:0; right:0; text-align:center; font-size:11.5px; color:var(--silver);}
+  .barchart .margin-line{position:absolute; left:0; right:0; height:2px; background:var(--silver); }
+
+  .verdict-box{border:1px solid var(--gold); padding:20px 24px; margin-top:24px; background:rgba(201,162,75,0.06);}
+  .verdict-box .kicker{margin-bottom:8px;}
+  .verdict-box p{color:var(--white); font-size:14.5px; line-height:1.6;}
+
+  .flag{display:inline-block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; padding:2px 8px; border:1px solid var(--gold); color:var(--gold); margin-left:8px; vertical-align:middle;}
+  .flag.new{border-color:var(--red); color:var(--red);}
+
+  ul.plain{padding-left:0; list-style:none;}
+  ul.plain li{color:var(--silver); font-size:13.5px; margin-bottom:10px; padding-left:18px; position:relative;}
+  ul.plain li:before{content:"·"; position:absolute; left:0; color:var(--gold); font-size:18px; line-height:0.9;}
+
+  @media print{
+    .slide{page-break-after: always;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide cover">
+    <div class="eyebrow">Independent Equity Research &nbsp;|&nbsp; Post-Q1'26 Update</div>
+    <h1 class="serif">Adyen N.V.</h1>
+    <div class="thesis-line">A wide-moat payments network, de-rated for more reasons than the market first admitted — still investable, but not yet a clean initiate</div>
+    <div class="ticker-row">AMS: ADYEN <span class="sep">·</span> Quality franchise <span class="sep">·</span> layered overhang, partly resolved <span class="sep">·</span> secular tailwind <span class="sep">·</span> GARP-consistent multiple</div>
+    <div class="stat-tiles">
+      <div class="tile"><div class="num">~49%</div><div class="lbl">Drawdown from 52-wk high</div></div>
+      <div class="tile"><div class="num">~22x</div><div class="lbl">Forward P/E (EV/EBITDA ~11x)</div></div>
+      <div class="tile"><div class="num">53%</div><div class="lbl">FY25 EBITDA margin (55% H2)</div></div>
+      <div class="tile"><div class="num">87%</div><div class="lbl">FY25 free cash flow conversion</div></div>
+      <div class="tile"><div class="num">1.15x</div><div class="lbl">PEG on 20–22% cc guide</div></div>
+    </div>
+    <div class="cover-foot">
+      <div>Prepared by <span class="auth">Arnav Bagchi Chowdhury</span> · For discussion purposes · not investment advice · figures FY2025 / Q1 2026 unless noted</div>
+      <div>July 2026</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THESIS IN ONE PAGE -->
+  <div class="slide">
+    <div class="eyebrow">The Thesis, Stress-Tested</div>
+    <div class="headline serif">Still the best franchise in payments — but the discount is not a single, clean story</div>
+    <div class="subhead">The original overhang (a low-margin customer roll-off distorting headline volume) has now largely lapped. But live data since shows the de-rating had three further, more legitimate layers on top — which is why the stock hasn't recovered even as that first overhang resolved.</div>
+
+    <div class="grid2" style="margin-bottom:28px;">
+      <div class="card">
+        <h3>What resolved (the optical part)</h3>
+        <p>The Cash App-style volume unwind that crushed headline processed-volume growth in 2025 has lapped. FY2025 net revenue still grew 21% cc, EBITDA margin reached 53% (55% in H2), and FCF conversion held at 87%. This part of the original bear case is now behind the company.</p>
+      </div>
+      <div class="card">
+        <h3>What didn't resolve (the real part)</h3>
+        <p>Management reset 2026 growth guidance from a "low-to-mid-20s" framing at the Nov 2025 Capital Markets Day down to 20–22% cc — a genuine downward revision, not just optics — and JPMorgan flagged a softer blended take rate in the Q1 2026 print. Both are open questions, not settled ones.</p>
+      </div>
+    </div>
+
+    <div class="gate-row">
+      <div class="gate-mark">✓</div>
+      <div><div class="gate-title">Quality franchise &amp; moat</div><div class="gate-desc">Direct local acquiring in 40+ countries, unified commerce, single data stack; 89% gross margin, ~87% FCF conversion — unchanged and confirmed by FY2025 actuals.</div></div>
+    </div>
+    <div class="gate-row">
+      <div class="gate-mark warn">~</div>
+      <div><div class="gate-title">Underestimated / mispriced <span class="flag">Revise</span></div><div class="gate-desc">Partially true. The Cash-App optics are resolved, but the market is now pricing a genuine guidance reset plus early take-rate softness — a smaller, more legitimate discount than the original "purely optical" framing implied.</div></div>
+    </div>
+    <div class="gate-row">
+      <div class="gate-mark">✓</div>
+      <div><div class="gate-title">Secular tailwind</div><div class="gate-desc">Cash-to-digital, point-of-sale inflection (+34% in 2025), embedded finance (issuing volume +8x), and an emerging agentic-commerce distribution layer.</div></div>
+    </div>
+    <div class="gate-row">
+      <div class="gate-mark">✓</div>
+      <div><div class="gate-title">Valuation discipline (GARP)</div><div class="gate-desc">~22x forward on 20–22% guided growth, PEG ~1.15–1.2x, near the cheapest multiple Adyen has traded at as a public company.</div></div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="kicker">Working verdict</div>
+      <p>Three of four gates clear cleanly. Gate two clears on a thinner, more honest margin than the original screen suggested — the discount is real but partly earned, not purely a market misread. Treat as a conditional pass: the framework says proceed, but size and timing should wait on the next data point (H1 2026 results, Aug 13).</p>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">2</span></div>
+  </div>
+
+  <!-- SLIDE 3: BUSINESS MODEL -->
+  <div class="slide">
+    <div class="eyebrow">The Business, In Plain Terms</div>
+    <div class="headline serif">One platform where a four-layer chain used to be</div>
+    <div class="subhead">When a customer pays a merchant, money crosses a chain of intermediaries — each takes a cut, and each can wrongly decline a good transaction. Adyen collapses that chain into a single, licensed platform: gateway, processor and acquirer in one.</div>
+
+    <div class="chain">
+      <div class="node"><h4>Merchant</h4><p>Accepts the payment</p></div>
+      <div class="arrow">→</div>
+      <div class="node hi"><h4>Adyen platform</h4><p>Gateway + fraud + acquiring, one stack, one contract</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><h4>Issuing bank</h4><p>Approves or declines; charges interchange</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><h4>Card networks</h4><p>Visa / Mastercard rails — the toll road</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Take rate — currently ~16bp, first soft print flagged</h3>
+        <p>Adyen keeps roughly 16 basis points of the volume it processes — tiny per transaction, large across €1.4tn+ annually. Large merchants negotiate it down, so volume growth must keep outrunning take-rate compression. JPMorgan flagged a softer blended take rate in Q1 2026; one print is not a trend, but it is the single most important number to track from here.</p>
+      </div>
+      <div class="card">
+        <h3>Authorization rate — the real battleground</h3>
+        <p>The share of legitimate payments that get approved, not falsely declined. A 1–2 point uplift is pure recovered revenue for the merchant, worth far more than any fee difference. Adyen's direct local-acquiring licenses in 40+ countries lift authorization 2–5 points versus aggregated rivals like Stripe in those markets — a genuine, hard-to-replicate structural edge.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">3</span></div>
+  </div>
+
+  <!-- SLIDE 4: PILLAR I QUALITY -->
+  <div class="slide">
+    <div class="eyebrow">Pillar I — Quality Franchise</div>
+    <div class="headline serif">The moat is physics, not marketing</div>
+    <div class="subhead">Three structural advantages, confirmed rather than diluted by FY2025 actuals.</div>
+
+    <div class="grid3" style="margin-bottom:28px;">
+      <div class="card">
+        <h3>Direct local acquiring</h3>
+        <p>Own acquiring / banking licenses in 40+ countries. A European card processed through a European license avoids cross-border routing — lifting authorization 2–5 points versus aggregated rivals. At $100m of volume that's $2–5m/yr recovered for the merchant.</p>
+      </div>
+      <div class="card">
+        <h3>Unified commerce</h3>
+        <p>One integration, one reporting layer across online, in-app and in-store. Point-of-sale volume grew 34% in 2025 to €311bn — the fastest-growing, hardest-to-replicate leg of the platform, and the one where a single-vendor switching cost is measured in operational pain, not price.</p>
+      </div>
+      <div class="card">
+        <h3>Single data stack + AI</h3>
+        <p>One codebase over trillions of interactions powers Dynamic Identification and Adyen Uplift (branded Personalize) — pilots lifted conversion up to 6% and cut transaction costs up to 3%. The advantage compounds as more volume flows through the same stack.</p>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; padding:26px;">
+      <div class="grid4">
+        <div><div class="num-big">89%</div><div class="lbl-small">Gross margin</div></div>
+        <div><div class="num-big">53%</div><div class="lbl-small">EBITDA margin, FY25 (55% H2)</div></div>
+        <div><div class="num-big">~87%</div><div class="lbl-small">FCF conversion, FY25</div></div>
+        <div><div class="num-big">A-</div><div class="lbl-small">Credit rating, net cash balance sheet</div></div>
+      </div>
+    </div>
+    <p style="margin-top:18px; color:var(--silver); font-size:13px;">Customers include Uber, Spotify, eBay, Netflix, McDonald's, Microsoft, and — new in 2025 — a major European Starbucks rollout via the Alsea/Mexico relationship.</p>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">4</span></div>
+  </div>
+
+  <!-- SLIDE 5: PILLAR II OVERHANG -->
+  <div class="slide">
+    <div class="eyebrow">Pillar II — The Overhang, Honestly Layered</div>
+    <div class="headline serif">One resolved cause, three still-open ones</div>
+    <div class="subhead">The original overhang was a single large customer's low-margin volume unwind. That has lapped. But the ~49% drawdown didn't stop there — three further events have landed since, each legitimate to some degree.</div>
+
+    <table style="margin-bottom:10px;">
+      <tr><th style="width:26%;">Layer</th><th style="width:16%;">Status</th><th>What happened</th></tr>
+      <tr><td>1. Volume-mix optics<br><span style="color:var(--silver-dim); font-size:11.5px;">(the original thesis)</span></td><td style="color:var(--green);">Resolved</td><td>A single large customer's low-margin volume roll-off crushed headline processed-volume growth in 2025 without touching net revenue. The comparison base has now lapped; FY2025 net revenue still grew 21% cc.</td></tr>
+      <tr><td>2. Guidance reset</td><td style="color:var(--gold);">Real, not optical</td><td>Nov 2025 Capital Markets Day framing of "low-to-mid-20s" growth was reset to a 20–22% cc guide at the Feb 2026 print — below the ~22.8% analysts had modeled. This triggered the first ~20% single-day drop and is a genuine downward revision, not sentiment.</td></tr>
+      <tr><td>3. Take-rate softness</td><td style="color:var(--red);">Open, unconfirmed</td><td>JPMorgan flagged a softer blended take rate in the Q1 2026 print (May). One data point. Could be mix-shift toward larger, better-negotiated merchants (benign) or the first sign Stripe's smart-routing is compressing enterprise pricing (not benign). Not yet resolvable either way.</td></tr>
+      <tr><td>4. Capital allocation &amp; leadership shift</td><td style="color:var(--gold);">New, unpriced risk</td><td>First-ever acquisitions in the company's 20-year history — Talon.One (~€750–879m, loyalty/incentives) and Orb ($335m, AI-powered billing) — both closed July 1, 2026, alongside CFO Ethan Tandowsky's planned departure end of August. Integration risk and a capital-allocation regime change, landing simultaneously with a CFO transition.</td></tr>
+    </table>
+
+    <div class="verdict-box">
+      <div class="kicker">Resolvable vs. permanent — the honest read</div>
+      <p>Layer 1 is resolvable and has resolved. Layer 2 is a real, permanent reset of the growth ceiling that the market has now largely priced (20–22% is the new baseline, not a temporary depression). Layers 3 and 4 are the genuine open questions — neither confirmed as structural impairment nor dismissable as noise. This is a materially more honest starting point than treating the whole drawdown as one optical mispricing.</p>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">5</span></div>
+  </div>
+
+  <!-- SLIDE 6: PILLAR III SECULAR -->
+  <div class="slide">
+    <div class="eyebrow">Pillar III — Secular Tailwind</div>
+    <div class="headline serif">Durable 20%+ compounding, with a genuine new optionality layer</div>
+
+    <div class="barchart">
+      <div class="bar-wrap"><div class="bar-val">€1,996m</div><div class="bar" style="height:62%;"></div><div class="bar-lbl">FY24<br>Net revenue</div></div>
+      <div class="bar-wrap"><div class="bar-val">€2,364m</div><div class="bar" style="height:74%;"></div><div class="bar-lbl">FY25<br>21% cc growth</div></div>
+      <div class="bar-wrap"><div class="bar-val">€2,860m*</div><div class="bar" style="height:90%;"></div><div class="bar-lbl">FY26E*<br>Midpoint of 20–22% cc guide</div></div>
+      <div class="bar-wrap"><div class="bar-val">50%→53%→55%+</div><div class="bar" style="height:100%; background:linear-gradient(180deg, var(--silver), var(--silver-dim));"></div><div class="bar-lbl">EBITDA margin path<br>FY24 → FY25 → FY28 target</div></div>
+    </div>
+    <p style="font-size:11px; color:var(--silver-dim); margin-bottom:26px;">*Illustrative, constant-currency guide midpoint; reported growth will run below this on continued USD headwinds.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Cash-to-digital &amp; unified commerce, still early</h3>
+        <p>Card and digital displacing cash globally; Adyen adds local payment methods merchants can't self-build. In-store volume grew 34% in 2025 — the segment where Adyen's single platform is hardest to match, and the fastest-growing pillar alongside Platforms.</p>
+      </div>
+      <div class="card">
+        <h3>Agentic commerce — real but early optionality</h3>
+        <p>Adyen launched Adyen Agentic (Agentic Feed, Cart, Payments APIs) and joined the Agentic AI Foundation alongside OpenAI, Google, Cloudflare, Visa and Mastercard. Management is explicit this is a 2027–28 revenue story, not a 2026 one — a genuine tailwind, but not yet in the numbers, and one where Stripe's own OpenAI tie-up (Agentic Commerce Protocol, live with named retail brands) is a real head-to-head, not a hypothetical.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">6</span></div>
+  </div>
+
+  <!-- SLIDE 7: CENTRAL RISK -->
+  <div class="slide">
+    <div class="eyebrow">The Central Risk — Confronted</div>
+    <div class="headline serif">Does Stripe structurally cap Adyen's pricing power?</div>
+    <div class="subhead">The gap between the two has widened on scale, and both are now converging on the same adjacent products — which raises, not lowers, the stakes of this question.</div>
+
+    <div class="bull-bear">
+      <div class="col bear">
+        <h3>The bear case, updated</h3>
+        <ul>
+          <li>Stripe processed $1.9tn in 2025, +34% YoY, vs. Adyen's €1.4tn, +18–21% — the gap in scale and growth rate is widening, not closing.</li>
+          <li>Stripe's most recent tender valued it at $159bn (Feb 2026), up 74% YoY — a valuation that assumes continued enterprise share gains.</li>
+          <li>Enterprise switchers reportedly now include Microsoft and Nvidia; 62% of the Fortune 500 reportedly use Stripe in some capacity.</li>
+          <li>JPMorgan flagged softer blended take rate in Q1 2026 — the first hard data point, however early, consistent with pricing pressure.</li>
+          <li>Stripe acquired Metronome (usage-based billing) months before Adyen acquired Orb for the same capability — Adyen is now following Stripe's playbook, not setting it.</li>
+          <li>Stripe's Agentic Commerce Protocol with OpenAI already has named retail brands live (Anthropologie, Urban Outfitters, Etsy, Coach, Kate Spade) — a real distribution edge in the one growth vector both sides agree matters most for 2027–28.</li>
+        </ul>
+      </div>
+      <div class="col bull">
+        <h3>Why it's bounded, not fatal</h3>
+        <ul>
+          <li>Different games by volume mix: Stripe's base is dominated by SMB count; by enterprise volume the two remain roughly comparable in Adyen's core markets.</li>
+          <li>The authorization moat is hard infrastructure — direct local acquiring licenses in 40+ markets took ~18 years to build and cannot be replicated on a product roadmap.</li>
+          <li>Coexistence over displacement remains the dominant pattern: enterprises increasingly run both, routing US online to Stripe and EU/APAC unified commerce to Adyen.</li>
+          <li>Take rate has held near 16bp for years; one soft print is a single data point, not yet a trend — it needs the H1 2026 and Q3 2026 prints to confirm.</li>
+          <li>Adyen has its own agentic-commerce stack and the same-tier partnerships (OpenAI, Visa, Mastercard) — it is a later mover here, not an absent one.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="kicker">Verdict</div>
+      <p>A bounded competitive pressure that justifies a real discount — but the discount has widened because the evidence base has gotten more mixed, not less, since the original screen. The take-rate print in the next two releases is the load-bearing fact; treat it as binary evidence, not sentiment.</p>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">7</span></div>
+  </div>
+
+  <!-- SLIDE 8: EARNINGS QUALITY -->
+  <div class="slide">
+    <div class="eyebrow">Earnings Quality</div>
+    <div class="headline serif">The cash-flow swing is float, not fiction — but capital allocation just changed</div>
+    <div class="subhead">Because Adyen is a licensed acquirer, merchant money flows across its own balance sheet — received from the networks, then paid out to merchants a few days later. That in-transit pool dominates period-end "change in other net operating assets," and is why the FY25 87% FCF conversion figure needs to be read net of it, not instead of it.</div>
+
+    <div class="grid2" style="margin-bottom:26px;">
+      <div class="card">
+        <h3>What it is, and why it's benign</h3>
+        <p>Funds receivable from card schemes and payable to merchants — money passing through, not money earned. On €1.4tn+ of volume, a one-day settlement-timing shift moves billions, and it typically reverses the next period. It says nothing about profitability; the metric that looks through it — ~87% FCF conversion FY25 on ~5% capex/revenue — shows the real economics convert to cash cleanly. <span style="color:var(--silver-dim);">Diligence note: confirm in the FY2025 accounts that merchant funds are genuinely segregated and that the conversion figure is struck on operating cash flow adjusted for the float, not raw OCF.</span></p>
+      </div>
+      <div class="card">
+        <h3>What's new: the end of the pure-organic model <span class="flag new">Flag</span></h3>
+        <p>Talon.One (~€750–879m) and Orb ($335m) — Adyen's first acquisitions in 20 years, both cash-funded, both closed July 1, 2026. Combined consideration is roughly €1.0–1.1bn against a ~€9bn net cash position, so balance-sheet risk is low. The real question is precedent: does this mark a durable shift toward M&A-assisted growth (as Stripe itself has done with Metronome), and does it dilute the capital-discipline story that underpinned the FCF-conversion thesis? Watch integration costs and any change in the capex/revenue ratio in H2 2026.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">8</span></div>
+  </div>
+
+  <!-- SLIDE 9: VALUATION -->
+  <div class="slide">
+    <div class="eyebrow">Valuation</div>
+    <div class="headline serif">Priced like a slowing processor, still cheapest as a public company</div>
+    <div class="subhead">At roughly €830/share (early July 2026), Adyen trades at ~22x forward earnings and ~11x EV/EBITDA on a market cap of ~€26bn (~€17bn EV, reflecting the ~€9bn net cash position). That's a PEG near 1.15–1.2x against the 20–22% guided cc growth — GARP-consistent, and near the low end of Adyen's trading range since its 2018 IPO.</div>
+
+    <div class="grid4" style="margin-bottom:28px;">
+      <div class="card"><div class="kicker">Price / 52-wk range</div><div class="num-big" style="font-size:22px;">€830</div><p>vs. €1,600–1,750 high, €772 low</p></div>
+      <div class="card"><div class="kicker">Forward P/E</div><div class="num-big" style="font-size:22px;">~22x</div><p>Consensus range 21.6x–22.1x</p></div>
+      <div class="card"><div class="kicker">EV / EBITDA</div><div class="num-big" style="font-size:22px;">~11x</div><p>EV ~€17bn</p></div>
+      <div class="card"><div class="kicker">PEG (guided growth)</div><div class="num-big" style="font-size:22px;">~1.15x</div><p>vs. software peer median &gt;1.5x</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>What the multiple assumes</h3>
+        <p>Roughly mid-teens durable growth is priced — below the 20–22% guided. Little credit is given for the 53% → 55%+ operating-leverage path management has reaffirmed. Any hold near the top of guidance, or the M&A additions proving accretive, is unmodeled upside.</p>
+      </div>
+      <div class="card">
+        <h3>What breaks the thesis, and why it isn't Rheinmetall</h3>
+        <p>Sustained take-rate compression below ~16bp, or the authorization gap closing, are the two hard falsifiers. This is a de-rated compounder whose multiple came down with (and slightly ahead of) a real growth-guidance reset — not a re-rated one where the multiple ran ahead of the story. That distinction is what keeps the GARP gate open, but the margin of safety is thinner than the original screen implied.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">9</span></div>
+  </div>
+
+  <!-- SLIDE 10: SCENARIOS -->
+  <div class="slide">
+    <div class="eyebrow">Scenario Framework</div>
+    <div class="headline serif">Bull / base / bear — driven by two variables, not one</div>
+    <div class="subhead">Illustrative 3-year outcomes. Value now depends on whether take rate holds near 16bp AND whether the Talon.One/Orb integration is executed cleanly — a two-variable test, up from the single-variable framing of the original screen. Scenario sketches for framing, not price targets.</div>
+
+    <div class="scenario">
+      <div class="scen-row head">
+        <div class="scen-cell"></div>
+        <div class="scen-cell">Net rev. CAGR</div>
+        <div class="scen-cell">EBITDA margin</div>
+        <div class="scen-cell">Take rate / re-rating</div>
+        <div class="scen-cell">Outcome</div>
+      </div>
+      <div class="scen-row bear">
+        <div class="scen-cell scen-label"><div class="pct">25%</div><div class="name">Bear</div></div>
+        <div class="scen-cell"><div class="v1">~10–12%</div><div class="v2">Take rate confirmed drifting below 16bp; Talon.One/Orb integration drags</div></div>
+        <div class="scen-cell"><div class="v1">~50% (stalls)</div><div class="v2">M&amp;A costs offset operating leverage</div></div>
+        <div class="scen-cell"><div class="v1">De-rates further</div><div class="v2">~16–18x forward</div></div>
+        <div class="scen-cell"><div class="v1">Capital impaired</div></div>
+      </div>
+      <div class="scen-row base">
+        <div class="scen-cell scen-label"><div class="pct">50%</div><div class="name">Base</div></div>
+        <div class="scen-cell"><div class="v1">~18–20%</div><div class="v2">Take rate stabilizes near 16bp; guidance reset proves to be the real ceiling, not further slippage</div></div>
+        <div class="scen-cell"><div class="v1">53% → 55%+</div><div class="v2">On track for 2028 target</div></div>
+        <div class="scen-cell"><div class="v1">Holds</div><div class="v2">~21–24x forward</div></div>
+        <div class="scen-cell"><div class="v1">~12–17% IRR</div></div>
+      </div>
+      <div class="scen-row bull">
+        <div class="scen-cell scen-label"><div class="pct">25%</div><div class="name">Bull</div></div>
+        <div class="scen-cell"><div class="v1">~22%+</div><div class="v2">Unified commerce + Talon.One/Orb cross-sell re-accelerate growth</div></div>
+        <div class="scen-cell"><div class="v1">56%+</div><div class="v2">Ahead of 2028 target</div></div>
+        <div class="scen-cell"><div class="v1">Re-rates</div><div class="v2">~28–30x forward</div></div>
+        <div class="scen-cell"><div class="v1">Multi-bagger optionality</div></div>
+      </div>
+    </div>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">10</span></div>
+  </div>
+
+  <!-- SLIDE 11: MONITORABLES -->
+  <div class="slide">
+    <div class="eyebrow">Monitorables</div>
+    <div class="headline serif">Four things decide whether this becomes a position</div>
+
+    <div class="grid2" style="margin-bottom:22px;">
+      <div class="card">
+        <h3>1. Blended take rate — the single most important number</h3>
+        <p>Track the H1 2026 print (Aug 13) explicitly for take-rate commentary, not just headline growth. A second consecutive soft print turns this from a flagged risk into a confirmed trend and should trigger a framework re-score, not just a note update.</p>
+      </div>
+      <div class="card">
+        <h3>2. H1 2026 earnings, Aug 13, 2026</h3>
+        <p>Ethan Tandowsky's last release as CFO before his end-of-August departure; interim CFO Hwa Tsao takes over immediately after. First full-quarter commentary on Talon.One and Orb integration costs. A noisy print for reasons unrelated to the core thesis is a real risk here.</p>
+      </div>
+      <div class="card">
+        <h3>3. Talon.One / Orb integration</h3>
+        <p>Watch for disclosed cross-sell attach rates and any change in the capex/revenue ratio. Both were positioned as "incubator model, multi-PSP support continues initially" — the strategic intent is convergence, and the pace of that convergence tells you whether this was capability-buying or a genuine strategy pivot.</p>
+      </div>
+      <div class="card">
+        <h3>4. Authorization gap vs. Stripe</h3>
+        <p>Adyen vs. peer authorization rates, and Uplift/Personalize adoption. This is the load-bearing wall of the entire moat thesis; it has not shown signs of erosion yet, but Stripe's smart-routing and issuer-data network investment is explicitly targeting it.</p>
+      </div>
+    </div>
+    <p style="color:var(--silver-dim); font-size:12px;">Also on watch: permanent CFO appointment · agentic-commerce distribution (does AI checkout default to Stripe's rails via the OpenAI tie-up, or split evenly?) · stablecoin disintermediation of card rails (long tail, not a 2026 issue).</p>
+    <div class="footer"><span>Adyen N.V. (AMS: ADYEN) &nbsp;|&nbsp; Independent Equity Research &nbsp;·&nbsp; Arnav Bagchi Chowdhury</span><span class="pagenum">11</span></div>
+  </div>
+
+  <!-- SLIDE 12: CONCLUSION -->
+  <div class="slide">
+    <div class="eyebrow">Conclusion</div>
+    <div class="headline serif">The best franchise in the industry, priced for a mixed picture — not yet a clean initiate</div>
+
+    <div class="grid2" style="margin-bottom:22px;">
+      <div class="card">
+        <h3>The moat is real and confirmed</h3>
+        <p>Direct local acquiring plus unified commerce still produce an authorization-rate edge that is hard infrastructure, not marketing — and FY2025 actuals (89% gross, 53% EBITDA margin, 87% FCF conversion) confirm the economics, not just the pitch.</p>
+      </div>
+      <div class="card">
+        <h3>The overhang is layered, not singular</h3>
+        <p>One cause has resolved (Cash-App-style volume optics). One is a real, permanent reset already largely priced (20–22% guidance). Two remain genuinely open: take-rate softness and a simultaneous M&amp;A/CFO transition. That's a materially more honest picture than the original single-cause overhang thesis.</p>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="kicker">Verdict</div>
+      <p>Clears the four-gate framework, but on a thinner margin than the initial screen suggested. Recommend treating this as <strong>watchlist-with-a-trigger</strong> rather than an immediate full-size initiate: the Aug 13, 2026 H1 print is the specific, dated catalyst that either confirms take-rate stability (upgrade to high-conviction position) or confirms the Stripe pressure thesis (re-run the framework with a lower moat-durability assumption). Given no existing payments exposure in the portfolio, a starter position ahead of that print — sized to be added to, not maxed out — is a defensible middle path if broader portfolio construction calls for interim exposure.</p>
+    </div>
+    <div class="cover-foot" style="margin-top:36px;">
+      <div class="auth">Arnav Bagchi Chowdhury &nbsp;·&nbsp; Independent Equity Research &nbsp;·&nbsp; July 2026</div>
+      <div>Not investment advice</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
